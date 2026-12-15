@@ -8,6 +8,7 @@ The website is in [CampusVR-Frontend](https://github.com/sicario-cs/CampusVR-Fro
 ## Stack
 
 - Node.js 22 + Express 5
+- MongoDB Atlas through Mongoose
 
 ## Run it locally
 
@@ -17,3 +18,12 @@ npm run dev      # http://localhost:4000
 ```
 
 Check it with `GET http://localhost:4000/api/health`.
+
+## Settings
+
+Copy `.env.example` to `.env` and fill it in:
+
+- `MONGODB_URI`: your MongoDB Atlas connection string. In Atlas, allow your IP under **Network Access**.
+
+`npm run seed` fills the database with sample places. It replaces **all** places, so only use it on an empty
+database.
