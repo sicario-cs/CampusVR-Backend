@@ -1,10 +1,11 @@
 import express from 'express';
+import { connectDB, isDbConnected } from './db.js';
 
 const app = express();
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', database: isDbConnected() ? 'connected' : 'disconnected' });
 });
 
 // Unknown routes
@@ -24,3 +25,5 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => console.log(`API listening on http://localhost:${PORT}`));
+
+connectDB();
