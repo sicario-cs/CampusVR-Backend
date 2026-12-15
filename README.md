@@ -9,6 +9,7 @@ The website is in [CampusVR-Frontend](https://github.com/sicario-cs/CampusVR-Fro
 
 - Node.js 22 + Express 5
 - MongoDB Atlas through Mongoose
+- Accounts with bcrypt + JWT (roles: `user` and `admin`)
 
 ## Run it locally
 
@@ -24,6 +25,15 @@ Check it with `GET http://localhost:4000/api/health`.
 Copy `.env.example` to `.env` and fill it in:
 
 - `MONGODB_URI`: your MongoDB Atlas connection string. In Atlas, allow your IP under **Network Access**.
+- `JWT_SECRET`: any long random string, used to sign the login tokens.
 
 `npm run seed` fills the database with sample places. It replaces **all** places, so only use it on an empty
 database.
+
+## API
+
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| GET | `/api/health` | – | `{ status, database }` |
+| POST | `/api/auth/register` | – | `{ name, email, password }` → `{ token, user }` (always role `user`; 409 if the email is taken) |
+| POST | `/api/auth/login` | – | `{ email, password }` → `{ token, user: { name, email, role } }` (401 if wrong) |
