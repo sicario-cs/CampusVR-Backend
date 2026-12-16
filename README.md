@@ -37,3 +37,12 @@ database.
 | GET | `/api/health` | – | `{ status, database }` |
 | POST | `/api/auth/register` | – | `{ name, email, password }` → `{ token, user }` (always role `user`; 409 if the email is taken) |
 | POST | `/api/auth/login` | – | `{ email, password }` → `{ token, user: { name, email, role } }` (401 if wrong) |
+| GET | `/api/pois?floor=korean-4` | login | Places of a floor |
+| GET | `/api/pois/:id` | login | One place |
+| POST | `/api/pois` | admin | Create a place (`floor`, `name {en, ar}`, `description {en, ar}`, `category`, `position {x, y, z}`) |
+| PUT | `/api/pois/:id` | admin | Update a place (same fields) |
+| DELETE | `/api/pois/:id` | admin | Delete a place |
+
+"login" means the header `Authorization: Bearer <token>` from sign-up or login; "admin" means that token belongs to an
+admin. Without a valid token the API answers 401, a normal user trying to change places gets 403, and missing or
+invalid fields give 400.

@@ -1,6 +1,7 @@
 import express from 'express';
 import { connectDB, isDbConnected } from './db.js';
 import authRouter from './routes/auth.js';
+import poisRouter from './routes/pois.js';
 
 const app = express();
 app.use(express.json());
@@ -10,6 +11,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/pois', poisRouter);
 
 // Unknown routes
 app.use((req, res) => {
