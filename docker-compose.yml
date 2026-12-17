@@ -1,0 +1,19 @@
+# Runs the whole site. Clone CampusVR-Frontend next to this repo first (see README.md).
+services:
+  backend:
+    build: .
+    env_file:
+      - path: .env # holds MONGODB_URI and JWT_SECRET (copy .env.example to .env)
+        required: false
+    environment:
+      PORT: 4000
+    restart: unless-stopped
+
+  frontend:
+    build: ../CampusVR-Frontend
+    ports:
+      - "8080:80" # http://localhost:8080
+      - "8443:443" # https://<your-pc-ip>:8443  (for Meta Quest)
+    depends_on:
+      - backend
+    restart: unless-stopped
