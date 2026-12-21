@@ -30,6 +30,15 @@ Copy `.env.example` to `.env` and fill it in:
 `npm run seed` fills the database with sample places. It replaces **all** places, so only use it on an empty
 database.
 
+## Admin accounts
+
+Anyone can sign up, but only as a normal user. Admin accounts come only from this script, which can also turn an
+existing account into an admin (run it again to change the password):
+
+```bash
+npm run create-admin -- admin@example.com "a-strong-password"
+```
+
 ## Run the whole site with Docker
 
 Clone both repos next to each other, and put the `.env` file in this repo:
@@ -51,6 +60,7 @@ the frontend container forwards `/api` to it. To run the scripts inside Docker:
 
 ```bash
 docker compose run --rm backend npm run seed
+docker compose run --rm backend npm run create-admin -- admin@example.com "a-strong-password"
 ```
 
 ## API
