@@ -8,7 +8,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch --env-file-if-exists=.env src/index.js",
-    "seed": "node --env-file-if-exists=.env src/seed.js"
+    "seed": "node --env-file-if-exists=.env src/seed.js",
+    "create-admin": "node --env-file-if-exists=.env src/create-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
