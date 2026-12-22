@@ -20,6 +20,14 @@ npm run dev      # http://localhost:4000
 
 Check it with `GET http://localhost:4000/api/health`.
 
+## Tests
+
+```bash
+npm test
+```
+
+The tests call every endpoint of the API with fake repositories (`test/fakes.js`), so they need no database and no `.env`.
+
 ## Settings
 
 Copy `.env.example` to `.env` and fill it in:
