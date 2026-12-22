@@ -63,6 +63,15 @@ docker compose run --rm backend npm run seed
 docker compose run --rm backend npm run create-admin -- admin@example.com "a-strong-password"
 ```
 
+## Design patterns
+
+| Pattern | Where | Why |
+| --- | --- | --- |
+| Singleton | `src/db.js` (`Database.getInstance()`) | The whole API shares one database connection |
+| Repository | `src/repositories/` | Routes don't know about MongoDB; all queries are in one place |
+| Factory | `createApp()` in `src/app.js` | Builds the API from the parts it is given, so tests can pass fake ones |
+| Chain of Responsibility | Express middleware in `src/app.js` and `src/auth.js` | Each step (database check, login, admin) handles the request or passes it on |
+
 ## API
 
 | Method | Path | Auth | Description |
