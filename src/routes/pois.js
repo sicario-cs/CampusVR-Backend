@@ -1,12 +1,6 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
-import Poi from '../models/Poi.js';
-import { requireDb } from '../db.js';
 import { requireAdmin, requireLogin } from '../auth.js';
-
-// Everyone must be logged in to see POIs; only admins can change them
-const router = Router();
-router.use(requireDb, requireLogin);
 
 // Fields an admin may set (anything else in the request body is ignored)
 const FIELDS = ['floor', 'name', 'description', 'category', 'position'];
@@ -17,43 +11,41 @@ const checkId = (req, res, next) => {
   next();
 };
 
-// GET /api/pois?floor=korean-4  -> all POIs (optionally for one floor)
-router.get('/', async (req, res) => {
-  const filter = req.query.floor ? { floor: String(req.query.floor) } : {};
-  const pois = await Poi.find(filter).sort({ order: 1, createdAt: 1 }).lean();
-  res.json(pois);
-});
+// Everyone must be logged in to see POIs; only admins can change them
+export default function createPoisRouter(pois) {
+  const router = Router();
+  router.use(requireLogin);
 
-// GET /api/pois/:id  -> a single POI
-router.get('/:id', checkId, async (req, res) => {
-  const poi = await Poi.findById(req.params.id).lean();
-  if (!poi) return res.status(404).json({ error: 'POI not found' });
-  res.json(poi);
-});
+  // GET /api/pois?floor=korean-4  -> all POIs (optionally for one floor)
+  router.get('/', async (req, res) => {
+    res.json(await pois.findAll(req.query.floor ? String(req.query.floor) : undefined));
+  });
 
-// POST /api/pois  (admin)  -> new POI, added at the end of its floor's list
-router.post('/', requireAdmin, async (req, res) => {
-  const poi = new Poi(pickFields(req.body));
-  const last = await Poi.findOne({ floor: poi.floor }).sort({ order: -1 });
-  poi.order = last ? last.order + 1 : 0;
-  await poi.save();
-  res.status(201).json(poi);
-});
+  // GET /api/pois/:id  -> a single POI
+  router.get('/:id', checkId, async (req, res) => {
+    const poi = await pois.findById(req.params.id);
+    if (!poi) return res.status(404).json({ error: 'POI not found' });
+    res.json(poi);
+  });
 
-// PUT /api/pois/:id  (admin)  -> update a POI
-router.put('/:id', requireAdmin, checkId, async (req, res) => {
-  const poi = await Poi.findById(req.params.id);
-  if (!poi) return res.status(404).json({ error: 'POI not found' });
-  poi.set(pickFields(req.body));
-  await poi.save();
-  res.json(poi);
-});
+  // POST /api/pois  (admin)  -> new POI, added at the end of its floor's list
+  router.post('/', requireAdmin, async (req, res) => {
+    res.status(201).json(await pois.create(pickFields(req.body)));
+  });
 
-// DELETE /api/pois/:id  (admin)
-router.delete('/:id', requireAdmin, checkId, async (req, res) => {
-  const poi = await Poi.findByIdAndDelete(req.params.id);
-  if (!poi) return res.status(404).json({ error: 'POI not found' });
-  res.status(204).end();
-});
+  // PUT /api/pois/:id  (admin)  -> update a POI
+  router.put('/:id', requireAdmin, checkId, async (req, res) => {
+    const poi = await pois.update(req.params.id, pickFields(req.body));
+    if (!poi) return res.status(404).json({ error: 'POI not found' });
+    res.json(poi);
+  });
 
-export default router;
+  // DELETE /api/pois/:id  (admin)
+  router.delete('/:id', requireAdmin, checkId, async (req, res) => {
+    const poi = await pois.delete(req.params.id);
+    if (!poi) return res.status(404).json({ error: 'POI not found' });
+    res.status(204).end();
+  });
+
+  return router;
+}
