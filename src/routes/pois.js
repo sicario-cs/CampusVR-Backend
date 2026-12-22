@@ -11,10 +11,10 @@ const checkId = (req, res, next) => {
   next();
 };
 
-// Everyone must be logged in to see POIs; only admins can change them
+// Anyone can see POIs, even guests without an account; only admins can change them
 export default function createPoisRouter(pois) {
   const router = Router();
-  router.use(requireLogin);
+  const adminOnly = [requireLogin, requireAdmin];
 
   // GET /api/pois?floor=korean-4  -> all POIs (optionally for one floor)
   router.get('/', async (req, res) => {
@@ -29,19 +29,19 @@ export default function createPoisRouter(pois) {
   });
 
   // POST /api/pois  (admin)  -> new POI, added at the end of its floor's list
-  router.post('/', requireAdmin, async (req, res) => {
+  router.post('/', adminOnly, async (req, res) => {
     res.status(201).json(await pois.create(pickFields(req.body)));
   });
 
   // PUT /api/pois/:id  (admin)  -> update a POI
-  router.put('/:id', requireAdmin, checkId, async (req, res) => {
+  router.put('/:id', adminOnly, checkId, async (req, res) => {
     const poi = await pois.update(req.params.id, pickFields(req.body));
     if (!poi) return res.status(404).json({ error: 'POI not found' });
     res.json(poi);
   });
 
   // DELETE /api/pois/:id  (admin)
-  router.delete('/:id', requireAdmin, checkId, async (req, res) => {
+  router.delete('/:id', adminOnly, checkId, async (req, res) => {
     const poi = await pois.delete(req.params.id);
     if (!poi) return res.status(404).json({ error: 'POI not found' });
     res.status(204).end();
