@@ -28,6 +28,8 @@ npm test
 
 The tests call every endpoint of the API with fake repositories (`test/fakes.js`), so they need no database and no `.env`.
 
+GitHub Actions runs them on every pull request and on every merge to `main` (`.github/workflows/ci.yml`).
+
 ## Settings
 
 Copy `.env.example` to `.env` and fill it in:
