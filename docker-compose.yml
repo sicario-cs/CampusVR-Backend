@@ -2,6 +2,8 @@
 services:
   backend:
     build: .
+    image: campusvr-backend
+    container_name: campusvr-backend
     env_file:
       - path: .env # holds MONGODB_URI and JWT_SECRET (copy .env.example to .env)
         required: false
@@ -11,9 +13,12 @@ services:
 
   frontend:
     build: ../CampusVR-Frontend
+    image: campusvr-frontend
+    container_name: campusvr-frontend
     ports:
       - "8080:80" # http://localhost:8080
       - "8443:443" # https://<your-pc-ip>:8443  (for Meta Quest)
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy # wait until the API answers
     restart: unless-stopped
