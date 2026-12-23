@@ -1,4 +1,6 @@
 import express from 'express';
+import swaggerUi from 'swagger-ui-express';
+import openapi from './openapi.js';
 import createAuthRouter from './routes/auth.js';
 import createPoisRouter from './routes/pois.js';
 
@@ -17,6 +19,9 @@ export function createApp({ database, users, pois }) {
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', database: database.isConnected() ? 'connected' : 'disconnected' });
   });
+
+  // API documentation
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi, { customSiteTitle: 'Campus Explorer API' }));
 
   app.use('/api/auth', requireDb, createAuthRouter(users));
   app.use('/api/pois', requireDb, createPoisRouter(pois));
