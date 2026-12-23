@@ -62,7 +62,23 @@ CampusVR/
 Then, in this repo:
 
 ```bash
-docker compose up --build
+docker compose up -d --build
+```
+
+This builds two images and starts one container from each:
+
+| Image and container | What it runs |
+| --- | --- |
+| `campusvr-backend` | Node.js with the API |
+| `campusvr-frontend` | nginx with the built website |
+
+Useful commands:
+
+```bash
+docker images                    # the images
+docker compose ps                # the containers and their health
+docker compose logs -f backend   # what the API prints
+docker compose down              # stop and remove the containers
 ```
 
 Open http://localhost:8080 (Meta Quest: `https://<your-pc-ip>:8443`). The API is not published to the host: nginx in
