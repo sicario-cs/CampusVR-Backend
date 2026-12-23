@@ -1,0 +1,15 @@
+# Render blueprint: runs this API on Render from the Dockerfile
+services:
+  - type: web
+    name: campusvr-backend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass # deploy a merge to main only after its tests pass
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false # secret, typed once in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true

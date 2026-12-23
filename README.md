@@ -98,6 +98,12 @@ docker compose run --rm backend npm run create-admin -- admin@example.com "a-str
 | Factory | `createApp()` in `src/app.js` | Builds the API from the parts it is given, so tests can pass fake ones |
 | Chain of Responsibility | Express middleware in `src/app.js` and `src/auth.js` | Each step (database check, login, admin) handles the request or passes it on |
 
+## Hosting
+
+The API runs on Render, set up by `render.yaml`: Render builds the `Dockerfile` and deploys every merge to `main` once
+its tests pass. `MONGODB_URI` is typed in the Render dashboard, and Atlas must allow connections from anywhere
+(**Network Access**, `0.0.0.0/0`). The free plan sleeps when nobody uses it, so the first request can take about a minute.
+
 ## API
 
 Interactive documentation (Swagger UI): http://localhost:4000/api/docs, or http://localhost:8080/api/docs with Docker.
