@@ -100,6 +100,8 @@ docker compose run --rm backend npm run create-admin -- admin@example.com "a-str
 
 ## API
 
+Interactive documentation (Swagger UI): http://localhost:4000/api/docs, or http://localhost:8080/api/docs with Docker.
+
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | GET | `/api/health` | – | `{ status, database }` |
