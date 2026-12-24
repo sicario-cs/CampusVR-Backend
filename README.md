@@ -3,6 +3,8 @@
 The REST API of **PPU Campus Explorer**, a website to tour floors of Palestine Polytechnic University in 3D, in the
 browser or in VR with a Meta Quest. It stores the accounts and the places (points of interest) shown in the tour.
 
+**Live site:** https://campusvr.vercel.app
+
 The website is in [CampusVR-Frontend](https://github.com/sicario-cs/CampusVR-Frontend).
 
 ## Stack
@@ -27,8 +29,6 @@ npm test
 ```
 
 The tests call every endpoint of the API with fake repositories (`test/fakes.js`), so they need no database and no `.env`.
-
-GitHub Actions runs them on every pull request and on every merge to `main` (`.github/workflows/ci.yml`).
 
 ## Settings
 
@@ -98,15 +98,25 @@ docker compose run --rm backend npm run create-admin -- admin@example.com "a-str
 | Factory | `createApp()` in `src/app.js` | Builds the API from the parts it is given, so tests can pass fake ones |
 | Chain of Responsibility | Express middleware in `src/app.js` and `src/auth.js` | Each step (database check, login, admin) handles the request or passes it on |
 
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) and the hosting do everything by themselves:
+
+| When | What happens |
+| --- | --- |
+| A pull request is opened or updated | GitHub Actions runs the tests |
+| A pull request is merged to `main` | 1. GitHub Actions runs the tests again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-backend`<br>3. Render builds and deploys the API, once the tests have passed |
+
 ## Hosting
 
-The API runs on Render, set up by `render.yaml`: Render builds the `Dockerfile` and deploys every merge to `main` once
+The API runs on Render at https://campusvr-backend.onrender.com, set up by `render.yaml`: Render builds the `Dockerfile` and deploys every merge to `main` once
 its tests pass. `MONGODB_URI` is typed in the Render dashboard, and Atlas must allow connections from anywhere
 (**Network Access**, `0.0.0.0/0`). The free plan sleeps when nobody uses it, so the first request can take about a minute.
 
 ## API
 
-Interactive documentation (Swagger UI): http://localhost:4000/api/docs, or http://localhost:8080/api/docs with Docker.
+Interactive documentation (Swagger UI): https://campusvr.vercel.app/api/docs, or
+http://localhost:4000/api/docs when you run it locally.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
