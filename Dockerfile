@@ -1,12 +1,16 @@
-FROM node:22-alpine
-
+# ---- 1) Install the production dependencies ----
+FROM node:22-alpine AS dependencies
 WORKDIR /app
-ENV NODE_ENV=production
-
-# Install dependencies first so Docker can cache this layer
 COPY package*.json ./
 RUN npm ci --omit=dev
 
+# ---- 2) The image that runs: only the dependencies and the code ----
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package.json ./
+COPY --from=dependencies /app/node_modules ./node_modules
 COPY src ./src
 
 USER node
