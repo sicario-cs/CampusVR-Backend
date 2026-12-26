@@ -1,12 +1,22 @@
-// Fills the database with sample POIs. It REPLACES all POIs in the database.
-// Usage:  npm run seed          (locally)
-//         docker compose run --rm backend npm run seed
+// Fills an empty database with sample POIs. It never changes or deletes what is already there.
+// Usage:  npm run seed
+//         docker compose up     (runs it by itself on the local database)
+//
+// With SEED_DEMO_ACCOUNTS=true it also adds a demo admin and a demo user. Their passwords are public,
+// so docker-compose.yml sets it only for the local database. Never set it for the live one.
 //
 // The names below are placeholders. Admins can add, edit and delete places from the
 // website instead (log in at /login), so you usually only run this once.
 // `floor` must match a floor id in Frontend/src/config.js.
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 import Poi from './models/Poi.js';
+import User from './models/User.js';
+
+const demoAccounts = [
+  { name: 'Demo Admin', email: 'admin@example.com', password: 'admin12345', role: 'admin' },
+  { name: 'Demo User', email: 'user@example.com', password: 'user12345', role: 'user' },
+];
 
 const pois = [
   // ---------- Building C - Floor 3 (floor height y = -1.25) ----------
@@ -112,9 +122,20 @@ async function seed() {
 
   await mongoose.connect(process.env.MONGODB_URI);
 
-  await Poi.deleteMany({});
-  await Poi.insertMany(pois.map((poi, i) => ({ ...poi, order: i })));
-  console.log(`Seeded ${pois.length} POIs`);
+  if (await Poi.exists({})) {
+    console.log('The database already has POIs, nothing to add');
+  } else {
+    await Poi.insertMany(pois.map((poi, i) => ({ ...poi, order: i })));
+    console.log(`Added ${pois.length} POIs`);
+  }
+
+  if (process.env.SEED_DEMO_ACCOUNTS === 'true') {
+    for (const { password, ...account } of demoAccounts) {
+      if (await User.exists({ email: account.email })) continue;
+      await User.create({ ...account, passwordHash: await bcrypt.hash(password, 10) });
+      console.log(`Added the demo account ${account.email}`);
+    }
+  }
 
   await mongoose.disconnect();
 }
