@@ -4,7 +4,8 @@ import { requireAdmin, requireLogin } from '../auth.js';
 
 // Fields an admin may set (anything else in the request body is ignored)
 const FIELDS = ['floor', 'name', 'description', 'category', 'position'];
-const pickFields = (body = {}) => Object.fromEntries(FIELDS.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
+const pickFields = (body = {}) =>
+  Object.fromEntries(FIELDS.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
 
 const checkId = (req, res, next) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ error: 'Invalid id' });

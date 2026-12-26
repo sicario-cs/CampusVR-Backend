@@ -8,6 +8,9 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "node --test \"test/*.test.js\"",
     "test:integration": "node --test \"test/integration/*.test.js\"",
     "migrate": "node --env-file-if-exists=.env src/migrate.js",
@@ -23,5 +26,11 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

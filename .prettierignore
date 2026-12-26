@@ -1,0 +1,4 @@
+# The READMEs are formatted by hand
+*.md
+dist
+package-lock.json

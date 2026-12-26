@@ -13,11 +13,11 @@ services:
     image: mongo:7
     container_name: campusvr-mongo
     ports:
-      - "127.0.0.1:27018:27017" # only this computer, for the integration tests
+      - '127.0.0.1:27018:27017' # only this computer, for the integration tests
     volumes:
       - mongo-data:/data/db # keeps the data when the containers are removed
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -30,7 +30,7 @@ services:
     command: sh -c "node src/migrate.js && node src/seed.js"
     environment:
       <<: *backend-env
-      SEED_DEMO_ACCOUNTS: "true"
+      SEED_DEMO_ACCOUNTS: 'true'
     depends_on:
       mongo:
         condition: service_healthy
@@ -48,8 +48,8 @@ services:
     image: campusvr-frontend
     container_name: campusvr-frontend
     ports:
-      - "8080:80" # http://localhost:8080
-      - "8443:443" # https://<your-pc-ip>:8443  (for Meta Quest)
+      - '8080:80' # http://localhost:8080
+      - '8443:443' # https://<your-pc-ip>:8443  (for Meta Quest)
     depends_on:
       backend:
         condition: service_healthy # wait until the API answers

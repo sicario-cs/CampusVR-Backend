@@ -97,7 +97,11 @@ export default {
         summary: 'Add a place (admin)',
         security: adminOnly.security,
         requestBody: body(ref('PlaceInput')),
-        responses: { 201: answer('Place added', ref('Place')), 400: error('Missing or invalid fields'), ...adminOnly.errors },
+        responses: {
+          201: answer('Place added', ref('Place')),
+          400: error('Missing or invalid fields'),
+          ...adminOnly.errors,
+        },
       },
     },
     '/api/pois/{id}': {
@@ -123,7 +127,12 @@ export default {
         tags: ['Places'],
         summary: 'Delete a place (admin)',
         security: adminOnly.security,
-        responses: { 204: answer('Place deleted'), 400: error('Invalid id'), ...adminOnly.errors, 404: error('Not found') },
+        responses: {
+          204: answer('Place deleted'),
+          400: error('Invalid id'),
+          ...adminOnly.errors,
+          404: error('Not found'),
+        },
       },
     },
   },

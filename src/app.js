@@ -32,6 +32,7 @@ export function createApp({ database, users, pois }) {
   });
 
   // Any error thrown inside a route ends up here (Express 5 also catches async errors)
+  // eslint-disable-next-line no-unused-vars -- Express only sees an error handler if it has 4 parameters
   app.use((err, req, res, next) => {
     // Missing or wrong fields (Mongoose validation)
     if (err.name === 'ValidationError' || err.name === 'CastError') {
