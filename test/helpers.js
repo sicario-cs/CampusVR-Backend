@@ -6,13 +6,13 @@ process.env.JWT_SECRET = 'test-secret';
 
 export const tokenFor = (role) => createToken({ id: '1', name: 'Test', email: 'test@example.com', role });
 
-// Starts the API on a free port with fake repositories.
+// Starts the API on a free port, with fake repositories unless the test passes real ones.
 // call('POST', '/api/pois', { body, token }) -> { status, body }
-export async function startApi({ connected = true } = {}) {
+export async function startApi({ connected = true, users = new FakeUserRepository(), pois = new FakePoiRepository() } = {}) {
   const app = createApp({
     database: { isConnected: () => connected },
-    users: new FakeUserRepository(),
-    pois: new FakePoiRepository(),
+    users,
+    pois,
   });
   const server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
