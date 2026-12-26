@@ -37,6 +37,8 @@ Copy `.env.example` to `.env` and fill it in:
 - `MONGODB_URI`: your MongoDB Atlas connection string. In Atlas, allow your IP under **Network Access**.
 - `JWT_SECRET`: any long random string, used to sign the login tokens.
 
+`npm run migrate` prepares the database: it runs the files in `src/migrations/` that have not run yet, in order.
+
 `npm run seed` fills an empty database with sample places. If there are places already, it changes nothing.
 
 ## Admin accounts
@@ -73,7 +75,7 @@ This starts three containers:
 | `campusvr-backend` | Node.js with the API |
 | `campusvr-frontend` | nginx with the built website |
 
-A fourth one, `campusvr-seed`, fills the database the first time and then stops. It adds the sample places and two demo
+A fourth one, `campusvr-seed`, runs the migrations, fills the database the first time and then stops. It adds the sample places and two demo
 accounts, which exist only in the local database:
 
 | Role | Email | Password |
