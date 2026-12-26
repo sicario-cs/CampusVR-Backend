@@ -4,7 +4,9 @@ import Poi from '../models/Poi.js';
 export default class PoiRepository {
   // All places, or only the ones on one floor
   findAll(floor) {
-    return Poi.find(floor ? { floor } : {}).sort({ order: 1, createdAt: 1 }).lean();
+    return Poi.find(floor ? { floor } : {})
+      .sort({ order: 1, createdAt: 1 })
+      .lean();
   }
 
   findById(id) {

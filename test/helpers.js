@@ -8,7 +8,11 @@ export const tokenFor = (role) => createToken({ id: '1', name: 'Test', email: 't
 
 // Starts the API on a free port, with fake repositories unless the test passes real ones.
 // call('POST', '/api/pois', { body, token }) -> { status, body }
-export async function startApi({ connected = true, users = new FakeUserRepository(), pois = new FakePoiRepository() } = {}) {
+export async function startApi({
+  connected = true,
+  users = new FakeUserRepository(),
+  pois = new FakePoiRepository(),
+} = {}) {
   const app = createApp({
     database: { isConnected: () => connected },
     users,
