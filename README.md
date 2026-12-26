@@ -25,10 +25,15 @@ Check it with `GET http://localhost:4000/api/health`.
 ## Tests
 
 ```bash
-npm test
+npm test                   # needs no database
+npm run test:integration   # needs the local database: docker compose up -d mongo
 ```
 
-The tests call every endpoint of the API with fake repositories (`test/fakes.js`), so they need no database and no `.env`.
+- `npm test` calls every endpoint of the API with fake repositories (`test/fakes.js`).
+- `npm run test:integration` runs the migrations, the seed and the API against a real MongoDB. It uses its own database,
+  `campus-explorer-test`, and never reads `.env`.
+
+GitHub Actions runs both on every pull request.
 
 ## Settings
 

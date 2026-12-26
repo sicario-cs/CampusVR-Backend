@@ -12,6 +12,8 @@ services:
   mongo:
     image: mongo:7
     container_name: campusvr-mongo
+    ports:
+      - "127.0.0.1:27018:27017" # only this computer, for the integration tests
     volumes:
       - mongo-data:/data/db # keeps the data when the containers are removed
     healthcheck:
