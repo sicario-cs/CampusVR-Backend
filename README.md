@@ -35,6 +35,15 @@ npm run test:integration   # needs the local database: docker compose up -d mong
 
 GitHub Actions runs both on every pull request.
 
+## Code style
+
+```bash
+npm run lint     # ESLint finds mistakes
+npm run format   # Prettier formats the code
+```
+
+GitHub Actions checks both on every pull request.
+
 ## Settings
 
 Copy `.env.example` to `.env` and fill it in:
@@ -120,8 +129,8 @@ GitHub Actions (`.github/workflows/ci.yml`) and the hosting do everything by the
 
 | When | What happens |
 | --- | --- |
-| A pull request is opened or updated | GitHub Actions runs the tests |
-| A pull request is merged to `main` | 1. GitHub Actions runs the tests again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-backend`<br>3. Render builds and deploys the API, once the tests have passed |
+| A pull request is opened or updated | GitHub Actions checks the code style and runs the tests |
+| A pull request is merged to `main` | 1. GitHub Actions runs the same checks again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-backend`<br>3. Render builds and deploys the API, once the checks have passed |
 
 ## Hosting
 
