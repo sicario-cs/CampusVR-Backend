@@ -21,11 +21,11 @@ services:
       retries: 20
     restart: unless-stopped
 
-  # Fills the database the first time, then stops
+  # Prepares the database (migrations), fills it the first time (seed), then stops
   seed:
     <<: *backend
     container_name: campusvr-seed
-    command: node src/seed.js
+    command: sh -c "node src/migrate.js && node src/seed.js"
     environment:
       <<: *backend-env
       SEED_DEMO_ACCOUNTS: "true"
