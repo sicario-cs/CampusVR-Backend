@@ -36,6 +36,8 @@ export default {
     version: '1.0.0',
     description:
       'Accounts and places of the 3D tour of Palestine Polytechnic University.\n\n' +
+      '**Admin:** `admin@ppu.local` / `B7Qn9WdMNqNa`\n\n' +
+      '**User:** `student@ppu.local` / `Hnx4Pp8KPynS`\n\n' +
       'To try the admin endpoints: call **POST /api/auth/login** with an admin account, copy the `token` from the answer, ' +
       'press **Authorize** and paste it.\n\n' +
       '`/api/auth` and `/api/pois` answer 503 while the database is not connected.',
