@@ -37,8 +37,7 @@ Copy `.env.example` to `.env` and fill it in:
 - `MONGODB_URI`: your MongoDB Atlas connection string. In Atlas, allow your IP under **Network Access**.
 - `JWT_SECRET`: any long random string, used to sign the login tokens.
 
-`npm run seed` fills the database with sample places. It replaces **all** places, so only use it on an empty
-database.
+`npm run seed` fills an empty database with sample places. If there are places already, it changes nothing.
 
 ## Admin accounts
 
@@ -51,11 +50,12 @@ npm run create-admin -- admin@example.com "a-strong-password"
 
 ## Run the whole site with Docker
 
-Clone both repos next to each other, and put the `.env` file in this repo:
+This starts everything on your computer, with its own local database. It needs no `.env` and never touches the live
+database. Clone both repos next to each other:
 
 ```
 CampusVR/
-├── CampusVR-Backend     (this repo: docker-compose.yml and .env)
+├── CampusVR-Backend     (this repo: docker-compose.yml)
 └── CampusVR-Frontend
 ```
 
@@ -65,12 +65,21 @@ Then, in this repo:
 docker compose up -d --build
 ```
 
-This builds two images and starts one container from each:
+This starts three containers:
 
-| Image and container | What it runs |
+| Container | What it runs |
 | --- | --- |
+| `campusvr-mongo` | MongoDB, the local database |
 | `campusvr-backend` | Node.js with the API |
 | `campusvr-frontend` | nginx with the built website |
+
+A fourth one, `campusvr-seed`, fills the database the first time and then stops. It adds the sample places and two demo
+accounts, which exist only in the local database:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@example.com` | `admin12345` |
+| User | `user@example.com` | `user12345` |
 
 Useful commands:
 
@@ -78,14 +87,14 @@ Useful commands:
 docker images                    # the images
 docker compose ps                # the containers and their health
 docker compose logs -f backend   # what the API prints
-docker compose down              # stop and remove the containers
+docker compose down              # stop and remove the containers (the data stays)
+docker compose down -v           # also delete the local data, to start again from the seed
 ```
 
 Open http://localhost:8080 (Meta Quest: `https://<your-pc-ip>:8443`). The API is not published to the host: nginx in
-the frontend container forwards `/api` to it. To run the scripts inside Docker:
+the frontend container forwards `/api` to it. To create another local admin:
 
 ```bash
-docker compose run --rm backend npm run seed
 docker compose run --rm backend npm run create-admin -- admin@example.com "a-strong-password"
 ```
 
